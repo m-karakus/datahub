@@ -398,7 +398,8 @@ class SqlAggregatorReport(Report):
     num_views_self_reference_dropped: int = 0
     num_views_column_timeout: int = 0
     num_views_column_failed: int = 0
-    views_parse_failures: LossyDict[UrnStr, str] = dataclasses.field(
+    # Keyed by view urn, or [view urn, defining urn] as JSON; see add_view_definition.
+    views_parse_failures: LossyDict[str, str] = dataclasses.field(
         default_factory=LossyDict
     )
 
@@ -1390,7 +1391,7 @@ class SqlParsingAggregator(Closeable):
             override_dialect=view_definition.override_dialect,
         )
         if parsed.debug_info.error:
-            self.report.views_parse_failures[view_urn] = (
+            self.report.views_parse_failures[lineage_key] = (
                 f"{parsed.debug_info.error} on query: {view_definition.view_definition[:100]}"
             )
         if parsed.debug_info.table_error:
