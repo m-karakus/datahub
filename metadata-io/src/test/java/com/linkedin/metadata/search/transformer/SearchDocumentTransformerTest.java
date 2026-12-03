@@ -1562,7 +1562,8 @@ public class SearchDocumentTransformerTest {
             .setSourceTextSha256("abc")
             .setVectorState(com.linkedin.common.SemanticVectorState.READY)
             .setCurrent(true)
-            .setContentHash("hash"));
+            .setContentHash("hash")
+            .setTextVersion("1.0"));
     com.linkedin.common.SemanticContent aspect =
         new com.linkedin.common.SemanticContent()
             .setEmbeddings(embeddings)
@@ -1577,6 +1578,7 @@ public class SearchDocumentTransformerTest {
     assertFalse(profile.has("vectorState"));
     assertFalse(profile.has("current"));
     assertFalse(profile.has("contentHash"));
+    assertFalse(profile.has("textVersion"));
     assertFalse(doc.has("refreshMarker"));
   }
 
